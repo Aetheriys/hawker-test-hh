@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HawkerHub | NEA</title>
+
+  <link rel="stylesheet" href="css/default.css" />
+  <link rel="stylesheet" href="css/nea.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="landingpage.html">
+        <span class="brand-badge">HH</span>
+        <span class="brand-name">HawkerHub</span>
+      </a>
+
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="stalls.html">Stalls</a></li>
+          <li><a href="map.html">Map</a></li>
+          <li><a href="feedback.html">Feedback</a></li>
+          <li><a href="nea.html" class="active">NEA</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+
+        <button id="logoutBtn" class="btn btn-ghost btn-small" type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">NEA Information</h1>
+          <p class="page-sub">Check stall hygiene grades & inspection-related notes (demo).</p>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="toolbar">
+          <label class="ctrl">
+            Search stall / centre
+            <input id="q" type="text" placeholder="e.g. maxwell, chicken rice..." />
+          </label>
+
+          <label class="ctrl">
+            Hygiene Grade
+            <select id="grade">
+              <option value="all" selected>All</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </label>
+
+          <label class="ctrl">
+            Sort
+            <select id="sort">
+              <option value="latest" selected>Latest Inspection</option>
+              <option value="oldest">Oldest Inspection</option>
+              <option value="nameAsc">Name (A → Z)</option>
+              <option value="nameDesc">Name (Z → A)</option>
+            </select>
+          </label>
+
+          <button id="resetBtn" class="btn btn-solid" type="button">Reset</button>
+        </div>
+
+        <p id="msg" class="msg"></p>
+
+        <div id="grid" class="grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-one-line">
+      <span>© <span id="year"></span> HawkerHub</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/nea.js"></script>
+</body>
+</html>

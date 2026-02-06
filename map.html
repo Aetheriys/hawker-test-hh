@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HawkerHub | Map</title>
+
+    <link rel="stylesheet" href="css/default.css" />
+    <link rel="stylesheet" href="css/map.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="dashboard.html" aria-label="HawkerHub Dashboard">
+          <span class="brand-badge">HH</span>
+          <span class="brand-name">HawkerHub</span>
+        </a>
+
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          ☰
+        </button>
+
+        <nav class="nav" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="stalls.html">Stalls</a></li>
+            <li><a class="active" href="map.html">Map</a></li>
+            <li><a href="myorders.html">My Orders</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <button id="logoutBtn" class="btn btn-ghost btn-small" type="button">
+              Logout
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="map-page">
+      <div class="container">
+        <!-- LEGEND -->
+        <div class="map-legend">
+          <div class="legend-item">
+            <span class="legend-box stall"></span>
+            <span>Food Stall</span>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-box bookable"></span>
+            <span>Bookable Seating</span>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-box free"></span>
+            <span>Free Seating</span>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-box toilet"></span>
+            <span>Toilets</span>
+          </div>
+
+          <div class="legend-item">
+            <span class="legend-box tray"></span>
+            <span>Tray Return</span>
+          </div>
+
+          <div class="legend-action">
+            <a href="booking.html" class="btn-seat-book">Book Seats</a>
+          </div>
+        </div>
+
+        <section class="map-shell">
+          <div class="hc-frame">
+            <!-- Facilities -->
+            <div class="facility-spot toilet tl">🚻 Toilets</div>
+            <div class="facility-spot tray tr">Tray Return</div>
+            <div class="facility-spot tray bl">Tray Return</div>
+            <div class="facility-spot toilet br">🚻 Toilets</div>
+
+            <!-- TOP STALLS -->
+            <div class="edge edge-top">
+              <div class="stall">S001</div><div class="stall">S002</div><div class="stall">S003</div><div class="stall">S004</div><div class="stall">S005</div>
+              <div class="stall">S006</div><div class="stall">S007</div><div class="stall">S008</div><div class="stall">S009</div><div class="stall">S100</div>
+            </div>
+
+            <!-- LEFT STALLS -->
+            <div class="edge edge-left">
+              <div class="stall">S011</div><div class="stall">S012</div><div class="stall">S013</div>
+              <div class="stall">S014</div><div class="stall">S015</div><div class="stall">S016</div>
+            </div>
+
+            <!-- CENTER -->
+            <div class="center-area">
+              <div class="seating-rows" id="seatingRows"></div>
+            </div>
+
+            <!-- RIGHT STALLS -->
+            <div class="edge edge-right">
+              <div class="stall">S017</div><div class="stall">S018</div><div class="stall">S019</div>
+              <div class="stall">S020</div><div class="stall">S021</div><div class="stall">S022</div>
+            </div>
+
+            <!-- BOTTOM STALLS -->
+            <div class="edge edge-bottom">
+              <div class="stall">S023</div><div class="stall">S024</div><div class="stall">S025</div><div class="stall">S026</div><div class="stall">S027</div>
+              <div class="stall">S028</div><div class="stall">S029</div><div class="stall">S030</div><div class="stall">S031</div><div class="stall">S032</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-one-line">
+        <span>© <span id="year"></span> HawkerHub</span>
+      </div>
+    </footer>
+
+    <!-- shared auth + logout -->
+    <script type="module" src="js/auth.js"></script>
+
+    <!-- map rendering -->
+    <script src="js/map.js"></script>
+  </body>
+</html>

@@ -1,0 +1,231 @@
+.map-page .container {
+  max-width: 1200px;
+  width: 100%;
+}
+
+.map-page {
+  padding: 18px 0 34px;
+}
+
+.map-shell {
+  background: #f3efe6;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 14px;
+  overflow: hidden;
+}
+
+.hc-frame {
+  --gap: clamp(6px, 0.9vw, 10px);
+  --edgeColW: clamp(86px, 9vw, 120px);
+  --edgeRowH: clamp(96px, 10vw, 120px);
+  --stallSize: clamp(56px, calc((100% - (9 * var(--gap))) / 10), 74px);
+  --facilityInset: 18px;
+
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 14px;
+  padding: 14px;
+
+  display: grid;
+  grid-template-columns: var(--edgeColW) 1fr var(--edgeColW);
+  grid-template-rows: var(--edgeRowH) 1fr var(--edgeRowH);
+  gap: var(--gap);
+
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.edge-top { grid-column: 2; grid-row: 1; }
+.edge-left { grid-column: 1; grid-row: 2; }
+.center-area { grid-column: 2; grid-row: 2; }
+.edge-right { grid-column: 3; grid-row: 2; }
+.edge-bottom { grid-column: 2; grid-row: 3; }
+
+.edge-top,
+.edge-bottom {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+  width: 100%;
+  justify-items: stretch;
+}
+
+.edge-top .stall,
+.edge-bottom .stall {
+  justify-self: center;
+}
+
+.edge-left,
+.edge-right {
+  display: grid;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: center;
+  justify-items: center;
+  height: 100%;
+  align-content: space-between;
+}
+
+.stall {
+  width: var(--stallSize);
+  height: var(--stallSize);
+
+  background: rgba(255, 122, 26, 0.10);
+  border: 1px solid rgba(255, 122, 26, 0.25);
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 1000;
+  font-size: clamp(11px, 1.1vw, 14px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================
+   Center Seating
+   ========================= */
+
+.center-area {
+  background: #f3efe6;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 12px;
+
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 12px;
+}
+
+.seating-rows {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  border-radius: 12px;
+  padding: 16px;
+
+  height: 100%;
+  min-height: clamp(240px, 34vw, 420px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 12px;
+}
+
+.seat-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.seat {
+  width: clamp(18px, 2.2vw, 40px);
+  height: clamp(9px, 1.1vw, 16px);
+  border-radius: 7px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.seat.free { background: #111; }
+.seat.bookable { background: #16a34a; }
+
+.facility-spot {
+  position: absolute;
+  z-index: 5;
+
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.24);
+  border-radius: 14px;
+  padding: 10px 12px;
+
+  font-weight: 1000;
+  color: #1e3a8a;
+  white-space: nowrap;
+  font-size: clamp(11px, 1.1vw, 14px);
+}
+
+.tray {
+  background: rgba(128, 220, 66, 0.25);
+  border-color: rgba(128, 220, 66, 0.25);
+  color: #3a5825;
+}
+
+.facility-spot.tl { top: var(--facilityInset); left: var(--facilityInset); }
+.facility-spot.tr { top: var(--facilityInset); right: var(--facilityInset); }
+.facility-spot.bl { bottom: var(--facilityInset); left: var(--facilityInset); }
+.facility-spot.br { bottom: var(--facilityInset); right: var(--facilityInset); }
+
+.map-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+
+  font-weight: 700;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.legend-box {
+  width: 22px;
+  height: 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* Match your map colours */
+.legend-box.stall {
+  background: rgba(255, 122, 26, 0.15);
+  border-color: rgba(255, 122, 26, 0.35);
+}
+
+.legend-box.bookable { background: #16a34a; }
+.legend-box.free { background: #111; }
+.legend-box.toilet {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+.legend-box.tray {
+  background: rgba(128, 220, 66, 0.25);
+  border-color: rgba(128, 220, 66, 0.25);
+}
+
+.legend-action {
+  margin-left: auto;
+}
+
+.btn-seat-book {
+  background: linear-gradient(135deg, #ff7a1a, #ff9f4d);
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(255, 122, 26, 0.35);
+}
+
+.btn-seat-book:hover {
+  transform: translateY(-1px);
+}

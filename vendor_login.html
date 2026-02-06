@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HawkerHub - Vendor Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="vendor_styles.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { orange: { 400: '#fb923c', 500: '#f97316', 600: '#ea580c' } } } }
+        }
+    </script>
+</head>
+<body class="login-container">
+
+    <div class="login-card">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-white mb-2">HawkerHub</h1>
+            <p class="text-sm text-gray-400">Vendor Portal Access</p>
+        </div>
+
+        <!-- Vendor Toggle State (Visual only, to show active state) -->
+        <div class="flex mb-6 bg-gray-800 p-1 rounded-lg">
+            <button onclick="window.location.href='login.html'" class="flex-1 py-2 text-sm text-gray-400 font-medium hover:text-white transition">Customer</button>
+            <button class="flex-1 py-2 text-sm bg-orange-500 text-white font-bold rounded shadow-md">Vendor</button>
+        </div>
+
+        <form id="vendorLoginForm" class="space-y-6">
+            <div>
+                <label class="block text-xs font-bold mb-2 text-gray-400 uppercase">Vendor Email</label>
+                <input type="email" id="email" class="input-field w-full rounded-lg p-3" value="vendor@hawkercentre.com" required>
+            </div>
+            <div>
+                <label class="block text-xs font-bold mb-2 text-gray-400 uppercase">Password</label>
+                <input type="password" id="password" class="input-field w-full rounded-lg p-3" required>
+            </div>
+            
+            <button type="submit" class="w-full py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-lg transition shadow-lg">
+                Login to Dashboard
+            </button>
+        </form>
+
+        <div class="mt-6 text-center">
+            <a href="login.html" class="text-xs text-gray-500 hover:text-white transition">Back to Home</a>
+        </div>
+    </div>
+
+    <!-- Link to Auth Logic -->
+    <script type="module" src="vendor_auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HawkerHub | Profile</title>
+
+    <link rel="stylesheet" href="css/default.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="landingpage.html" aria-label="HawkerHub Home">
+          <span class="brand-badge">HH</span>
+          <span class="brand-name">HawkerHub</span>
+        </a>
+
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          ☰
+        </button>
+
+        <nav class="nav" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="stalls.html">Stalls</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="myorders.html">My Orders</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="profile.html" class="active">Profile</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <button id="logoutBtn" class="btn btn-ghost btn-small" type="button">
+              Logout
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="profile-page">
+      <div class="container">
+        <section class="profile-hero">
+          <div>
+            <span class="tag">My Account</span>
+            <h1 class="profile-title">Customer Profile</h1>
+            <p class="sub profile-sub">
+              Update your details to personalize recommendations.
+            </p>
+          </div>
+
+          <div class="profile-actions">
+            <button id="btnSave" class="btn btn-solid" type="button">Save Changes</button>
+          </div>
+        </section>
+
+        <section class="profile-grid">
+          <!-- Profile Form -->
+          <div class="card profile-card">
+            <h2 class="card-title">Profile Details</h2>
+
+            <div class="form-grid">
+              <label class="field">
+                Full Name
+                <input id="fullName" type="text" placeholder="e.g. John Tan" />
+              </label>
+
+              <label class="field">
+                Phone Number
+                <input id="phone" type="tel" placeholder="e.g. 67676767" />
+              </label>
+
+              <label class="field field-wide">
+                Address (Optional)
+                <input id="address" type="text" placeholder="e.g. 123 Clementi Ave 3" />
+              </label>
+
+              <label class="field">
+                Dietary Preference
+                <select id="dietary">
+                  <option value="">— Select —</option>
+                  <option value="none">No preference</option>
+                  <option value="halal">Halal</option>
+                  <option value="vegetarian">Vegetarian</option>
+                  <option value="vegan">Vegan</option>
+                  <option value="noSeafood">No seafood</option>
+                </select>
+              </label>
+
+              <label class="field">
+                Favourite Cuisine
+                <select id="cuisine">
+                  <option value="">— Select —</option>
+                  <option value="chinese">Chinese</option>
+                  <option value="malay">Malay</option>
+                  <option value="indian">Indian</option>
+                  <option value="western">Western</option>
+                  <option value="dessert">Dessert / Drinks</option>
+                </select>
+              </label>
+
+              <label class="field field-wide">
+                Bio (Optional)
+                <textarea id="bio" rows="4" placeholder="Tell us what you like to eat..."></textarea>
+              </label>
+            </div>
+
+            <p id="formMsg" class="form-msg" aria-live="polite"></p>
+          </div>
+
+          <!--Account Info -->
+          <aside class="card info-card">
+            <h2 class="card-title">Account Info</h2>
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-label">Email</span>
+                <span id="email" class="info-value">—</span>
+              </div>
+
+              <div class="info-row">
+                <span class="info-label">Last Updated</span>
+                <span id="updatedAt" class="info-value">—</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-one-line">
+        <span>© <span id="year"></span> HawkerHub</span>
+      </div>
+    </footer>
+
+    <!-- auth-->
+    <script type="module" src="js/auth.js"></script>
+
+    <script type="module" src="js/profile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HawkerHub | Login</title>
+
+  <!-- Assumes you have these files from your friend -->
+  <link rel="stylesheet" href="css/default.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  
+  <!-- Fallback styles in case friend's css is missing locally -->
+  <style>
+      .access-toggle { display: flex; gap: 10px; margin-bottom: 20px; }
+      .access-btn { padding: 10px 20px; cursor: pointer; border: 1px solid #ccc; background: #eee; flex: 1; }
+      .access-btn.active { background: #f97316; color: white; border-color: #f97316; }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap" style="padding: 1rem; text-align: center;">
+      <span style="font-size: 1.5rem; font-weight: bold; color: #f97316;">HawkerHub</span>
+    </div>
+  </header>
+
+  <main class="auth" style="display: flex; justify-content: center; padding-top: 50px;">
+    <section class="auth-card" style="width: 400px; padding: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 8px;">
+      
+      <!-- TOGGLE -->
+      <div class="access-toggle" role="tablist" aria-label="Access type">
+        <button type="button" class="access-btn active">
+          Customer
+        </button>
+        <!-- Added onclick event here -->
+        <button type="button" class="access-btn" onclick="window.location.href='vendor_login.html'">
+          Vendor
+        </button>
+      </div>
+
+      <h1 id="loginTitle">Customer Login</h1>
+      <p class="auth-sub" id="loginSub">
+        Sign in to view your dashboard, orders, and profile.
+      </p>
+
+      <!-- CUSTOMER LOGIN FORM -->
+      <form id="loginForm" class="auth-form" onsubmit="event.preventDefault(); alert('Customer login demo');">
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px;">Email</label>
+          <input id="email" type="email" placeholder="e.g. you@email.com" required style="width: 100%; padding: 8px;" />
+        </div>
+
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; margin-bottom: 5px;">Password</label>
+          <input id="password" type="password" placeholder="Enter password" required style="width: 100%; padding: 8px;" />
+        </div>
+
+        <button id="loginBtn" style="width: 100%; padding: 10px; background: #f97316; color: white; border: none; font-weight: bold; cursor: pointer;" type="submit">
+          Login
+        </button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* =========================
+   Login Page Styles Only
+   ========================= */
+
+.auth {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 14px 40px;
+}
+
+/* Center card */
+.auth-card {
+  width: min(520px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.auth-card h1 {
+  margin: 10px 0 6px;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.auth-sub {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+/* Form */
+.auth-form {
+  display: grid;
+  gap: 12px;
+}
+
+.auth-label {
+  display: grid;
+  gap: 6px;
+  font-weight: 800;
+  color: #222;
+}
+
+.auth-label input {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  outline: none;
+  font-weight: 650;
+  background: #fff;
+}
+
+.auth-label input:focus {
+  border-color: rgba(255, 122, 26, 0.6);
+  box-shadow: 0 0 0 4px rgba(255, 122, 26, 0.12);
+}
+
+.auth-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.auth-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #222;
+}
+
+.auth-link {
+  color: #b54700;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.auth-link:hover {
+  text-decoration: underline;
+}
+
+.auth-btn {
+  width: 100%;
+  text-align: center;
+}
+
+/* Messages */
+.auth-msg {
+  margin: 0;
+  min-height: 18px;
+  font-weight: 800;
+}
+
+.auth-msg.ok { color: #166534; }
+.auth-msg.err { color: #b00020; }
+
+/* Access toggle */
+.access-toggle {
+  display: inline-flex;
+  gap: 6px;
+  background: #f3f4f6;
+  padding: 6px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.access-btn {
+  border: none;
+  background: transparent;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  cursor: pointer;
+  color: #333;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.access-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.access-btn.active {
+  background: #fff;
+  color: #b54700;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Signup toggle row */
+.signup-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: 750;
+  margin-top: 4px;
+}
+
+.signup-link {
+  color: #b54700;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.signup-link:hover {
+  text-decoration: underline;
+}
+
+/* Signup box */
+.signup-box {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(0, 0, 0, 0.03);
+  display: grid;
+  gap: 10px;
+}
+
+.hidden {
+  display: none !important;
+}

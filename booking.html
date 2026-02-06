@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HawkerHub | Seat Booking</title>
+
+    <link rel="stylesheet" href="css/default.css" />
+    <link rel="stylesheet" href="css/booking.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="dashboard.html" aria-label="HawkerHub Dashboard">
+          <span class="brand-badge">HH</span>
+          <span class="brand-name">HawkerHub</span>
+        </a>
+
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          ☰
+        </button>
+
+        <nav class="nav" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="stalls.html">Stalls</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="myorders.html">My Orders</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </ul>
+
+          <div class="nav-actions booking-nav-actions">
+            <a class="btn btn-ghost btn-small" href="booking.html">Seat Booking</a>
+            <button id="logoutBtn" class="btn btn-ghost btn-small" type="button">
+              Logout
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="booking-page">
+      <div class="container">
+        <div class="booking-tabs">
+          <button class="tab-btn active" data-view="view-book" type="button">Booking</button>
+          <button class="tab-btn" data-view="view-check" type="button">Check Booking</button>
+        </div>
+
+        <!-- BOOKING VIEW -->
+        <section id="view-book" class="view active">
+          <div class="booking-grid">
+            <!--controls -->
+            <aside class="panel">
+              <div class="panel-title">Book Seats</div>
+
+              <div class="field">
+                <label>Date</label>
+                <input id="bkDate" type="date" />
+              </div>
+
+              <div class="field">
+                <label>Time Slot</label>
+                <select id="bkTime">
+                  <option value="12:30PM - 1:30PM">12:30PM - 1:30PM</option>
+                  <option value="1:30PM - 2:30PM">1:30PM - 2:30PM</option>
+                  <option value="6:30PM - 7:30PM">6:30PM - 7:30PM</option>
+                  <option value="7:30PM - 8:30PM">7:30PM - 8:30PM</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Pax</label>
+                <div class="stepper">
+                  <button type="button" id="paxMinus">−</button>
+                  <input id="bkPax" type="number" min="1" max="16" value="4" />
+                  <button type="button" id="paxPlus">+</button>
+                </div>
+                <small class="hint">1 table = 4 pax. Seats Needed = ceil(Pax/4).</small>
+              </div>
+
+              <div class="legend-mini">
+                <div class="legend-row"><span class="dot dot-free"></span> Free Seating (Not Bookable)</div>
+                <div class="legend-row"><span class="dot dot-book"></span> Available / Bookable</div>
+                <div class="legend-row"><span class="dot dot-booked"></span> Booked (Unavailable)</div>
+                <div class="legend-row"><span class="dot dot-selected"></span> Selected</div>
+              </div>
+
+              <div class="panel-actions">
+                <button id="btnFindSeats" class="btn-solid-green" type="button">Refresh</button>
+                <button id="btnResetSeats" class="btn-ghost-gray" type="button">Reset</button>
+              </div>
+            </aside>
+
+            <!-- seat layout -->
+            <section class="seat-area">
+              <div class="seat-area-head">
+                <div class="seat-area-title">Select Your Seats</div>
+                <div class="seat-area-sub">Green rows are bookable. Black rows are free seating.</div>
+              </div>
+
+              <div class="seat-frame">
+                <div id="seatGrid" class="seat-grid" aria-label="Seat Grid"></div>
+              </div>
+            </section>
+
+            <!-- summary -->
+            <aside class="panel">
+              <div class="panel-title">Booking Summary</div>
+
+              <div class="summary">
+                <div class="summary-row"><span>Pax:</span><strong id="sumPax">4</strong></div>
+                <div class="summary-row"><span>Table(s) Needed:</span><strong id="sumNeeded">1</strong></div>
+                <div class="summary-row"><span>Date:</span><strong id="sumDate">—</strong></div>
+                <div class="summary-row"><span>Time:</span><strong id="sumTime">—</strong></div>
+                <div class="summary-row"><span>Seats Selected:</span><strong id="sumSeats">—</strong></div>
+
+                <hr class="sep" />
+
+                <div class="field">
+                  <label>Name</label>
+                  <input id="bkName" type="text" placeholder="Jun Yi" />
+                </div>
+
+                <div class="field">
+                  <label>Phone Number</label>
+                  <input id="bkPhone" type="tel" placeholder="91234567" />
+                </div>
+
+                <div class="field">
+                  <label>Email (Optional)</label>
+                  <input id="bkEmail" type="email" placeholder="junyi@email.com" />
+                </div>
+
+                <div class="summary-actions">
+                  <button id="btnConfirm" class="btn-solid-green" type="button">Confirm Booking</button>
+                  <a class="btn-ghost-gray" href="map.html">Back to Map</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SUCCESS VIEW -->
+        <section id="view-success" class="view">
+          <div class="result-card">
+            <div class="result-icon success">✓</div>
+            <h2>Booking Successful!</h2>
+
+            <div class="result-details">
+              <div><span>Name:</span> <strong id="okName">—</strong></div>
+              <div><span>Phone:</span> <strong id="okPhone">—</strong></div>
+              <div><span>Pax:</span> <strong id="okPax">—</strong></div>
+              <div><span>Seats:</span> <strong id="okSeats">—</strong></div>
+              <div><span>Date:</span> <strong id="okDate">—</strong></div>
+              <div><span>Time:</span> <strong id="okTime">—</strong></div>
+              <div><span>Booking ID:</span> <strong id="okId">—</strong></div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn-solid-green" data-go="view-check" type="button">Check Booking</button>
+              <a class="btn-ghost-gray" href="map.html">Back to Map</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- CHECK VIEW -->
+        <section id="view-check" class="view">
+          <div class="two-col">
+            <div class="card">
+              <h3>Check Booking</h3>
+              <p class="muted">Enter your name and phone number to retrieve your booking.</p>
+
+              <div class="field">
+                <label>Name</label>
+                <input id="ckName" type="text" placeholder="Jun Yi" />
+              </div>
+
+              <div class="field">
+                <label>Phone Number</label>
+                <input id="ckPhone" type="tel" placeholder="91234567" />
+              </div>
+
+              <button id="btnCheck" class="btn-solid-green full" type="button">Check Booking</button>
+              <button class="btn-ghost-gray full" data-go="view-book" type="button">Back</button>
+            </div>
+
+            <div class="card" id="checkResultCard">
+              <h3>Booking Details</h3>
+
+              <div class="result-details">
+                <div><span>Name:</span> <strong id="cdName">—</strong></div>
+                <div><span>Phone:</span> <strong id="cdPhone">—</strong></div>
+                <div><span>Pax:</span> <strong id="cdPax">—</strong></div>
+                <div><span>Seats:</span> <strong id="cdSeats">—</strong></div>
+                <div><span>Date:</span> <strong id="cdDate">—</strong></div>
+                <div><span>Time:</span> <strong id="cdTime">—</strong></div>
+                <div><span>Status:</span> <strong id="cdStatus" class="status-pill">—</strong></div>
+                <div><span>Booking ID:</span> <strong id="cdId">—</strong></div>
+              </div>
+
+              <div class="result-actions">
+                <button class="btn-cancel-red" data-go="view-cancel" type="button">Cancel Booking</button>
+                <a class="btn-ghost-gray" href="map.html">Back to Map</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CANCEL VIEW -->
+        <section id="view-cancel" class="view">
+          <div class="two-col">
+            <div class="card">
+              <h3>Cancel Booking</h3>
+              <p class="muted">This will cancel your most recent booking and free up the booked seats.</p>
+
+              <button id="btnCancel" class="btn-cancel-red full" type="button">Confirm Cancel</button>
+              <button class="btn-ghost-gray full" data-go="view-check" type="button">Back</button>
+            </div>
+
+            <div class="card">
+              <h3>Booking Details</h3>
+              <div class="result-details">
+                <div><span>Name:</span> <strong id="cxName">—</strong></div>
+                <div><span>Phone:</span> <strong id="cxPhone">—</strong></div>
+                <div><span>Pax:</span> <strong id="cxPax">—</strong></div>
+                <div><span>Seats:</span> <strong id="cxSeats">—</strong></div>
+                <div><span>Date:</span> <strong id="cxDate">—</strong></div>
+                <div><span>Time:</span> <strong id="cxTime">—</strong></div>
+                <div><span>Status:</span> <strong id="cxStatus" class="status-pill">—</strong></div>
+                <div><span>Booking ID:</span> <strong id="cxId">—</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="cancelPopup" class="popup hidden" role="dialog" aria-modal="true">
+            <div class="popup-card">
+              <div class="result-icon warn">!</div>
+              <h3>Cancelled</h3>
+              <p>Your booking has been cancelled.</p>
+              <button class="btn-ghost-gray" data-go="view-map" type="button">Back to Map</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-one-line">
+        <span>© <span id="year"></span> HawkerHub</span>
+      </div>
+    </footer>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/booking_firestore.js"></script>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HawkerHub | Feedback</title>
+
+  <link rel="stylesheet" href="css/default.css" />
+  <link rel="stylesheet" href="css/feedback.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="landingpage.html">
+        <span class="brand-badge">HH</span>
+        <span class="brand-name">HawkerHub</span>
+      </a>
+
+      <nav class="nav">
+        <ul class="nav-links">
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="stalls.html">Stalls</a></li>
+          <li><a href="map.html">Map</a></li>
+          <li><a href="myorders.html">Orders</a></li>
+          <li><a href="location.html">Location</a></li>
+          <li><a href="feedback.html" class="active">Feedback</a></li>
+          <li><a href="nea.html">NEA</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+
+        <button id="logoutBtn" class="btn btn-ghost btn-small" type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Feedback</h1>
+          <p class="page-sub">Submit feedback and view your past submissions.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Submit -->
+        <section class="card">
+          <h2 class="card-title">Submit Feedback</h2>
+
+          <form id="fbForm" class="form">
+            <label class="field">
+              Stall
+              <select id="stallSel" required>
+                <option value="" selected disabled>Select a stall</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Rating
+              <select id="ratingSel" required>
+                <option value="" selected disabled>Choose rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Good</option>
+                <option value="3">3 - Okay</option>
+                <option value="2">2 - Poor</option>
+                <option value="1">1 - Bad</option>
+              </select>
+            </label>
+
+            <label class="field">
+              Comment
+              <textarea id="comment" rows="4" placeholder="Share your experience..." required></textarea>
+            </label>
+
+            <div class="row">
+              <label class="check">
+                <input id="anon" type="checkbox" />
+                Submit anonymously
+              </label>
+
+              <button class="btn btn-solid" type="submit">Send</button>
+            </div>
+
+            <p id="formMsg" class="msg" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <!-- My Feedback -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="card-title">My Submissions</h2>
+            <button id="clearBtn" class="btn btn-ghost btn-small" type="button">Clear (demo)</button>
+          </div>
+
+          <div class="filters">
+            <label class="field inline">
+              Search
+              <input id="q" type="text" placeholder="Search by stall or comment..." />
+            </label>
+
+            <label class="field inline">
+              Sort
+              <select id="sort">
+                <option value="newest" selected>Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="ratingHigh">Rating (High → Low)</option>
+                <option value="ratingLow">Rating (Low → High)</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="listMsg" class="msg"></p>
+          <div id="list" class="list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-one-line">
+      <span>© <span id="year"></span> HawkerHub</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/feedback.js"></script>
+</body>
+</html>

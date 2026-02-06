@@ -1,0 +1,77 @@
+.dashboard {
+  padding: 18px 0 0;
+}
+
+/* Small hero text spacing */
+.dash-title {
+  margin: 10px 0 6px;
+}
+
+.dash-sub {
+  margin: 0 0 14px;
+}
+
+/* Main hero layout */
+.dash-hero {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 14px;
+  align-items: start;
+  margin-top: 14px;
+  margin-bottom: 14px;
+}
+
+.dash-hero-right {
+  display: grid;
+  gap: 12px;
+}
+
+/* Right-side cards */
+.mini-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+}
+
+.mini-title {
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.mini-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mini-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  margin-top: 6px;
+}
+
+.mini-item-title {
+  font-weight: 900;
+}
+
+.mini-item-sub {
+  color: var(--muted);
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .dash-hero {
+    grid-template-columns: 1fr;
+  }
+}

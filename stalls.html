@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HawkerHub | Stalls</title>
+
+  <link rel="stylesheet" href="css/default.css" />
+  <link rel="stylesheet" href="css/stalls.css" />
+</head>
+
+<body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="landingpage.html" aria-label="HawkerHub Home">
+          <span class="brand-badge">HH</span>
+          <span class="brand-name">HawkerHub</span>
+        </a>
+
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          ☰
+        </button>
+
+        <nav class="nav" aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="stalls.html" class="active">Stalls</a></li>
+            <li><a href="map.html">Map</a></li>
+            <li><a href="myorders.html">My Orders</a></li>
+            <li><a href="location.html">Location</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <button id="logoutBtn" class="btn btn-ghost btn-small" type="button">
+              Logout
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Stalls</h1>
+          <p class="page-sub">Browse stalls, cuisines, ratings and hygiene grades.</p>
+        </div>
+      </div>
+
+      <section class="controls card">
+        <div class="controls-grid">
+          <label class="ctrl">
+            Search
+            <input id="q" type="text" placeholder="e.g. noodles, nasi lemak, drinks..." />
+          </label>
+
+          <label class="ctrl">
+            Hawker Centre
+            <select id="centre">
+              <option value="all">All centres</option>
+            </select>
+          </label>
+
+          <label class="ctrl">
+            Sort
+            <select id="sort">
+              <option value="ratingDesc">Rating (High → Low)</option>
+              <option value="ratingAsc">Rating (Low → High)</option>
+              <option value="nameAsc">Name (A → Z)</option>
+              <option value="nameDesc">Name (Z → A)</option>
+            </select>
+          </label>
+
+          <button id="resetBtn" class="btn btn-solid" type="button">Reset</button>
+        </div>
+
+        <p id="msg" class="msg" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <div id="grid" class="grid"></div>
+      </section>
+    </div>
+  </main>
+
+<footer class="site-footer">
+      <div class="container footer-one-line">
+        <div class="footer-left">
+          <span class="brand-badge">HH</span>
+          <div class="footer-text-block">
+            <strong>HawkerHub</strong>
+            <span class="footer-tagline">Singapore Hawker Centre Guide</span>
+          </div>
+        </div>
+
+        <div class="footer-info"><span>Daily 7am – 10pm</span></div>
+        <div class="footer-info"><span>📍 Singapore</span></div>
+
+        <div class="footer-right">
+          <span>Contact: info@hawkerhub.com</span>
+          <span>Call: 12345678</span>
+          <span class="footer-copy">© <span id="year"></span></span>
+        </div>
+      </div>
+    </footer>
+
+  <script type="module" src="js/stalls.js"></script>
+</body>
+</html>
